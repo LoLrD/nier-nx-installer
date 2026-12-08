@@ -78,8 +78,6 @@ def generic_records(raw):
         codec = r.get('codec') or ('cpdb' if r.get('compressed') else 'raw')
         rec = {'file': r.get('file') or r['archive'], 'offset': r['offset'], 'stored': r['stored'],
                'size': r['size'], 'codec': codec, 'containers': []}
-        # nier-nx-installer (nier-nx's tools/nier_shader_records.py): the microcode in a second entry of the same file
-        # ("phys"), and a DLC package's record, read only when the player gives that package ("package", "optional")
         for key in ('phys', 'package', 'optional'):
             if key in r:
                 rec[key] = r[key]
