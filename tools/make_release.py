@@ -24,7 +24,9 @@ The shaders are the port's out/renut_shader_dump (every container its native bui
 looks them up by). Each one must be in default.xex (found here in the port's decrypted image, out/renut_image.bin) or in
 a record: a container that is in neither (a shader the PC runs captured, which the game makes at runtime) is one the
 NRO must carry itself, and stops this. Records (--records): [{ "file", "offset", "stored", "size", "codec" (raw, cpdb,
-zlib: lib/sources.js), "containers": [{ "at", "length", "sha256" }] }], made by the port's own tool;
+zlib, crilayla, nier_lzo, or a "+"-joined chain: lib/sources.js), "containers": [{ "at", "length", "sha256" }],
+optionally "phys" (a second entry of the file holding the microcode), "package" and "optional" (a DLC's) }], made by the
+port's own tool;
 katamari-nx's tools/katamari_shader_files.py's form ("archive", "compressed") is read too.
 
 Then run test/full_node.mjs on the game with --reference: it makes the shader files as the page does and writes their
@@ -76,6 +78,11 @@ def generic_records(raw):
         codec = r.get('codec') or ('cpdb' if r.get('compressed') else 'raw')
         rec = {'file': r.get('file') or r['archive'], 'offset': r['offset'], 'stored': r['stored'],
                'size': r['size'], 'codec': codec, 'containers': []}
+        # nier-nx-installer (nier-nx's tools/nier_shader_records.py): the microcode in a second entry of the same file
+        # ("phys"), and a DLC package's record, read only when the player gives that package ("package", "optional")
+        for key in ('phys', 'package', 'optional'):
+            if key in r:
+                rec[key] = r[key]
         for c in r['containers']:
             cont = {'at': c['at'], 'length': c['length'], 'sha256': c['sha256']}
             if 'phys_at' in c:  # blur-nx: a container whose microcode is elsewhere in the record (lib/sources.js)
