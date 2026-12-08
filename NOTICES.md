@@ -1,7 +1,8 @@
 # Third-party notices
 
-renut_nx_ultimate_installer is built from kameo-nx-installer, rr6-nx-installer and katamari-nx-installer, themselves
-built on [renut-nx-webinstaller](https://github.com/ChanseyIsTheBest/renut-nx-webinstaller) (GPL-3.0).
+nier-nx-installer is renut_nx_ultimate_installer's, built from kameo-nx-installer, rr6-nx-installer and
+katamari-nx-installer, themselves built on [renut-nx-webinstaller](https://github.com/ChanseyIsTheBest/renut-nx-webinstaller)
+(GPL-3.0).
 
 | Component | Where | License |
 |---|---|---|
@@ -32,5 +33,5 @@ built on [renut-nx-webinstaller](https://github.com/ChanseyIsTheBest/renut-nx-we
 (Emscripten 6.0.11). `wasm/zxc.*`, `wasm/xma.*` and `wasm/wmv3.*` are vivapinata-nx-installer's, built by
 `wasm/src/zxc/build.sh`, `wasm/src/xma/build.sh` and `wasm/src/wmv3/build.sh` (Emscripten).
 
-The licenses of the software in the NRO are listed in the port's repository, with its source code. The example's
-`icon.png` is Beautiful Katamari's artwork, © Bandai Namco Entertainment.
+The licenses of the software in the NRO are in `release/LICENSES.txt` and in the port's repository, with its source
+code.

@@ -1,23 +1,25 @@
-# renut_nx_ultimate_installer
+# nier-nx-installer
 
-The web installer for ports made from the ultimate base ([renut_nx_ultimate_base](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base)).
-A port forks it, edits `game.json` (and the page's colours and `icon.png`), fills `release/` with its NRO, and publishes it
-on GitHub Pages. The page makes the whole Switch package from the player's own copy of the game, in their browser:
+The web installer of [nier-nx](https://github.com/LoLrD/nier-nx), NieR's (Xbox 360) port to the Switch. It makes the
+whole SD card package from your own copy of the game, in your browser: nothing is uploaded.
 
-- **The shaders**, from the game's own files, so the NRO carries none of them: the containers in `default.xex` and in
-  the game's files, Renut's translator, DXC, SPIRV-Cross and the base's own Python passes (run unchanged in Pyodide),
-  into `deko3d_glsl.bin`; and optionally every shader variant compiled by uam, the console's compiler, into
-  `deko3d_shaders.bin`, so the game starts with no compile stutters.
-- **Packing** of the game's files as `NAME.lz4b`, which the base's SDK reads as `NAME` (ports 61 and 259): LZ4 HC
-  level 9 in 256 KB blocks for what a load screen reads (Beautiful Katamari's archives go from 2.1 GB to 0.9 GB), ZXC
-  level 7 in 512 KB blocks for what is read while playing (the movies), each by `game.json`'s lists.
-- **Re-encodes** (2026-11-23, optional and on by default): the movies (ASF with WMV3) as H.265 in the same file, which
-  the Switch's video hardware plays through the port's movie hook, and the XMA sounds as Opus (`NAME.xmop`), with the
-  browser's own encoders (WebCodecs). The base's `docs/media-compression.md` has the method and every port's figures.
-- **The zip**, streamed to a download as it is written (it can be bigger than the browser's memory).
+1. Open the page and choose your NieR disc (`.iso`) or the folder it was extracted to; optionally the "15 Nightmares" DLC
+   package.
+2. Tick "Russian" if you want the Russian translation (text, subtitles and menus; the port uses it when the game's
+   language is Russian).
+3. Press "Create nier-nx.zip" and unzip it to the root of the SD card.
 
-The example in this repository is Beautiful Katamari, the base's own game: the base's NRO built with
-`-DBANJO_RENUT_RELEASE_SHADERS=ON`, its 195 shaders (111 in `default.xex`, 84 in the models of `d02.dat`-`d05.dat`).
+What the page does:
+
+- **The shaders**: made from the game's own files (`default.xex`, the models in `media/layer1.cpk` and `layer2.cpk`,
+  and the DLC package), then every variant the game uses compiled for the Switch, so the game plays without compile
+  stutters.
+- **The Russian translation** (optional): built from the game's own archives by the port's language tools, run in
+  the browser (Pyodide), into `switch/nier-nx/lang/ru/`.
+- **The zip**: the NRO, the shader files, the game's files and the DLC, streamed to a download as it is written.
+
+The page is a fork of [renut_nx_ultimate_installer](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_installer),
+the ultimate base's installer. The sections below are its notes for port makers.
 
 ## Making a port's installer
 

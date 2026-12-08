@@ -1,12 +1,14 @@
-KATAMARI-NX - licenses of the software in this package
-======================================================
+NIER-NX - licenses of the software in this package
+==================================================
 
-katamari-nx.nro is free software under the GNU General Public License, version 3 (full text below).
-Source code: https://github.com/ChanseyIsTheBest/katamari-nx
+nier-nx.nro is free software under the GNU General Public License, version 3 (full text below).
+Source code: https://github.com/LoLrD/nier-nx
 
 It contains code from these projects and libraries, under their own licenses (full texts below):
 
-  katamari-nx, by ChanseyIsTheBest ..................................... GPL-3.0
+  nier-nx, by LoLrD .................................................... GPL-3.0
+  renut_nx_ultimate_base and katamari-nx, by ChanseyIsTheBest
+    (the base this port is built on) ................................... GPL-3.0
   futari-nx, by ChanseyIsTheBest ....................................... GPL-3.0
   sa2-nx, by ChanseyIsTheBest (the port it started from) .............. GPL-3.0
   masseffect-nx, by NebadasSwifty (the native renderer it grew from) ... GPL-3.0
@@ -52,18 +54,18 @@ It contains code from these projects and libraries, under their own licenses (fu
   Expat ................................................................ MIT
 
 FFmpeg and libmspack are covered by the GNU Lesser General Public License, version 2.1. Their source code, including
-the files changed for this port, and everything needed to rebuild katamari-nx.nro and relink it with modified versions of
-those libraries, are available at https://github.com/ChanseyIsTheBest/katamari-nx (see THIRD_PARTY_NOTICES.md and
+the files changed for this port, and everything needed to rebuild nier-nx.nro and relink it with modified versions of
+those libraries, are available at https://github.com/LoLrD/nier-nx (see THIRD_PARTY_NOTICES.md and
 docs/building.md there). FFmpeg is https://ffmpeg.org; libmspack is https://www.cabextract.org.uk/libmspack/.
 The H.265 movie decoder (tools/switch/nxvideo there) is FFmpeg 7.1 built by devkitPro's switch-ffmpeg recipe with
 --enable-gpl and averne's nvtegra backend; its build script and the shim are in that folder.
 
-The folders game_root/ and dlc/ and the files deko3d_glsl.bin and deko3d_shaders.bin (the game's shaders, made by the
-installer and by the console) are made from your own copy of the game. They are not covered by these licenses and
+The folders game_root/, dlc/ and lang/ and the files deko3d_glsl.bin and deko3d_shaders.bin (the game's shaders and
+the translation's files, made by the installer and by the console) are made from your own copy of the game. They are not covered by these licenses and
 must not be shared.
 
 ====================================================================================================================
-GNU General Public License, version 3 (katamari-nx, futari-nx, sa2-nx, masseffect-nx, nfsmw-nx, NFSMW Recompiled, banjo-nx)
+GNU General Public License, version 3 (nier-nx, katamari-nx, futari-nx, sa2-nx, masseffect-nx, nfsmw-nx, NFSMW Recompiled, banjo-nx)
 ====================================================================================================================
 
                     GNU GENERAL PUBLIC LICENSE
@@ -2609,7 +2611,7 @@ reNut (the Direct3D-level renderer)
 ====================================================================================================================
 
 reNut, https://github.com/masterspike52/reNut, by reNut and masterspike52. It has no license file; its author
-permits this port to reuse it. Its adaptation (banjo-nx, by ChanseyIsTheBest) is part of katamari-nx's source, under
+permits this port to reuse it. Its adaptation (banjo-nx, by ChanseyIsTheBest) is part of nier-nx's source, under
 the GNU General Public License, version 3 above.
 
 ====================================================================================================================
@@ -2719,7 +2721,7 @@ uam: SwitchWakerHD's patches (MPL-2.0)
 
 The changes to uam marked "SwitchWakerHD patch N" are subject to the terms of the Mozilla Public License, v. 2.0.
 A copy of the MPL is at https://mozilla.org/MPL/2.0/. Their source code is in app/thirdparty/uam of
-https://github.com/ChanseyIsTheBest/katamari-nx.
+https://github.com/LoLrD/nier-nx.
 
 ====================================================================================================================
 smol-v (MIT)
