@@ -63,6 +63,19 @@ game.then((g) => {
       label.append(input, text);
       $('coverage-choices').appendChild(label);
     });
+    for (const l of m.builds[0]?.languages || []) {
+      const label = document.createElement('label');
+      label.className = 'option';
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.name = 'language';
+      input.value = l.code;
+      const text = document.createElement('span');
+      text.textContent = `${l.label}: a translation of the game's text, subtitles and menus, used when the game's ` +
+                         `language is ${l.label} (the console's, or the one chosen in the port's options).`;
+      label.append(input, text);
+      $('languages').appendChild(label);
+    }
   });
 });
 
@@ -365,7 +378,8 @@ create.addEventListener('click', async () => {
   // "Make sure you give option for user not to rencode as well")
   const options = { movies: !!$('movies')?.checked, audio: !!$('audio')?.checked,
                     leave_out: $('leave-out') ? $('leave-out').checked : true,
-                    coverage: document.querySelector('input[name="coverage"]:checked')?.value };
+                    coverage: document.querySelector('input[name="coverage"]:checked')?.value,
+                    languages: [...document.querySelectorAll('input[name="language"]:checked')].map((i) => i.value) };
   worker.postMessage({ entries, dlc, update: update || [], compile: compileBox.checked, options, port: channel.port1 },
                      [channel.port1]);
 });

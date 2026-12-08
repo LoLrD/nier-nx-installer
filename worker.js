@@ -119,6 +119,8 @@ self.onmessage = async ({ data }) => {
       loadXma: async () => (await import('./wasm/xma.mjs')).default(quiet()),
       // ssasr-nx-installer (2026-11-28): zstd for the shaders' package (lib/zstd.js, wasm/src/zstd)
       loadZstd: async () => (await import('./wasm/zstd.mjs')).default(quiet()),
+      loadPyodide: async (o) => (await import('./vendor/pyodide/pyodide.mjs')).loadPyodide(o),
+      pyodideIndex: new URL('./vendor/pyodide/', import.meta.url).href,
     };
     const report = await buildPackage({
       game, manifest, files: gameFiles(data.entries), dlc: gameFiles(data.dlc || []), update: gameFiles(data.update || []),
