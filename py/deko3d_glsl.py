@@ -18,14 +18,25 @@ The input is `spirv-cross x.spv --version 460 --vulkan-semantics --relax-nan-che
 - Specialization constants: `#ifndef SPIRV_CROSS_CONSTANT_ID_n` defaults, so a variant is the same text with its values
   defined first (variant_header()).
 - gl_VertexIndex / gl_InstanceIndex -> gl_VertexID / gl_InstanceID.
+- Storage images (ssasr-nx, 2026-12-01, the compute scan-out): in the order of their (set, binding), image bindings 0, 1,
+  ...; the back end binds a load / store descriptor of the bound image table there (plume::Deko3DBindComputeImage).
 
 Exit status 1 with a message when the shader has something this does not handle (it is listed, not guessed at).
 """
 import argparse
+import os
 import re
 import sys
 
 PUSH_UBO_BINDING = 5
+
+
+def max_vertex_inputs():
+    """Port 551 (uam patch 12, vivapinata-nx): the most vertex inputs a shader may read, 32 (Maxwell's generic
+    attributes, plume's attribs[32]). RENUT_UAM_VERTEX_INPUTS=16 is the kill switch: the limit before the patch, for a
+    package another port's unpatched uam (PC tool or NRO) will compile. Anything else outside 1..32 is ignored (32)."""
+    v = os.environ.get('RENUT_UAM_VERTEX_INPUTS', '')
+    return int(v) if v.isdigit() and 1 <= int(v) <= 32 else 32
 RAW_WINDOW_SET = 15
 RAW_WINDOW_BINDING = 15
 DEFAULT_UBO_MAP = {5: 0, 6: 1, 7: 2}
@@ -164,6 +175,13 @@ def convert(src, stage, ubo_map, sampler_words='ids'):
                 return None
             bindings[key] = len(bindings)
         return f'dk_tex_b{bindings[key]}'
+
+    # ---- storage images (ssasr-nx, 2026-12-01): image bindings 0, 1, ... in (set, binding) order
+    img_re = re.compile(r'^layout\(set = (\d+), binding = (\d+), (\w+)\) uniform ((?:readonly |writeonly |coherent |'
+                        r'restrict |volatile )*)(u|i)?image(2D|3D|2DArray) (\w+);\n', re.M)
+    img_of = {k: i for i, k in enumerate(sorted({(int(m.group(1)), int(m.group(2))) for m in img_re.finditer(text)}))}
+    text = img_re.sub(lambda m: f'layout(binding = {img_of[(int(m.group(1)), int(m.group(2)))]}, {m.group(3)}) uniform '
+                                f'{m.group(4)}{m.group(5) or ""}image{m.group(6)} {m.group(7)};\n', text)
 
     # ---- texture and sampler tables
     textures = {}  # name -> sampler type
@@ -368,8 +386,11 @@ def convert(src, stage, ubo_map, sampler_words='ids'):
         if bad in text:
             raise Unsupported(f'{bad} remains')
 
-    # ---- vertex inputs: uam's GLSL frontend (Mesa's) takes locations 0..15 only; Renut's vertex shaders use up to 22
-    # (TEXCOORD4..10 are 16..22) but at most 16 at once: renumbered in order, the map in the banjo-dk line (vin).
+    # ---- vertex inputs: uam's GLSL frontend (Mesa's) took locations 0..15 only; Renut's vertex shaders use up to 26
+    # (TEXCOORD4..10 are 16..22, POSITION5..8 23..26): renumbered in order, the map in the banjo-dk line (vin).
+    # vivapinata-nx (2026-12-04): uam patch 12 takes 32, Maxwell's generic attributes (plume binds attribs[32]); Viva's
+    # morph-target vertex shaders read 17 or 18 (POSITION0..8 with normal, tangent, binormal, texcoords, colour). A
+    # shader with 17 or more needs a uam with patch 12, on the PC (the cache tool) and in the NRO (runtime compiles).
     vin = []
     if stage == 'vert':
         in_re = re.compile(r'^layout\(location = (\d+)\) in (\w+) (\w+)(\[\d+\])?;', re.M)
@@ -377,7 +398,7 @@ def convert(src, stage, ubo_map, sampler_words='ids'):
         if any(d[3] for d in decls):
             raise Unsupported('vertex input array')
         vin = sorted(int(d[0]) for d in decls)
-        if len(vin) > 16:
+        if len(vin) > max_vertex_inputs():  # port 551: 32 (RENUT_UAM_VERTEX_INPUTS=16: as before)
             raise Unsupported(f'{len(vin)} vertex inputs')
         new_of = {old: i for i, old in enumerate(vin)}
         text = in_re.sub(lambda m: f'layout(location = {new_of[int(m.group(1))]}) in {m.group(2)} {m.group(3)};', text)
