@@ -1,11 +1,11 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "builds": [
     {
       "edition": "Xbox 360 disc",
       "xex_sha256": "f375d506413f52bd12fc9fd34df03250bbc4f3e7f98730332179f88777ea653b",
       "nro": "nier-nx.nro",
-      "nro_sha256": "3746b7e3a0956a8dbc170a47f280bafa0b669c7f01b5301ead06b475a3d3c184",
+      "nro_sha256": "5742b02817c4f4549548d52b045a2751181aa8b4a3d3ba2c7e4605ba13ed082b",
       "game_files": {
         "default.xex": 8519680,
         "media/layer1.cpk": 3147997136,
