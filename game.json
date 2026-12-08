@@ -1,68 +1,28 @@
 {
-  "title": "Beautiful Katamari",
-  "package": "katamari-nx",
-  "nro": "katamari-nx.nro",
+  "title": "NieR",
+  "package": "nier-nx",
+  "nro": "nier-nx.nro",
   "shaders": true,
   "asis": [
     "default\\.xex"
   ],
   "min_pack_size": 4096,
-  "zxc": [
-    "data/movie/.*\\.wmv"
-  ],
-  "lz4": [
-    ".*"
-  ],
+  "zxc": [],
+  "lz4": [],
   "skip": [
-    "\\$SystemUpdate/.*"
+    "\\$SystemUpdate/.*",
+    "achievements/.*"
   ],
   "needs": [
-    "d02\\.dat",
-    "d03\\.dat",
-    "d04\\.dat",
-    "d05\\.dat"
+    "default\\.xex",
+    "media/layer1\\.cpk",
+    "media/layer2\\.cpk"
   ],
   "dlc": true,
-  "movies": {
-    "match": "data/movie/.*\\.wmv",
-    "fraction": 0.35,
-    "gop": 120,
-    "zxc": true
-  },
-  "audio": {
-    "match": "data/sound/.*\\.nps",
-    "container": "riff",
-    "bitrates": [
-      {
-        "match": "data/sound/stream/.*",
-        "stereo": 64000,
-        "mono": 32000
-      },
-      {
-        "match": ".*",
-        "stereo": 128000,
-        "mono": 64000
-      }
-    ],
-    "rates": {
-      "48000": 48000,
-      "44100": 48000,
-      "24000": 24000
-    },
-    "near_hz": 4,
-    "ids": {
-      "top": 75,
-      "pack_bits": 16
-    },
-    "pack": "lz4",
-    "min_saving": 0.05
-  },
   "texts": {
-    "game": "Your Xbox 360 disc of Beautiful Katamari as an <code>.iso</code>, or the folder it was extracted to (with <code>default.xex</code> and <code>d02.dat</code>-<code>d05.dat</code>).",
-    "dlc": "The game's downloadable content, as the Xbox 360 packages you have (<code>LIVE</code> or <code>PIRS</code> files), or a folder of them. The game reads them in place from <code>dlc/</code>.",
-    "settings": "The game writes its settings file, <code>katamari.toml</code>, at its first start.",
-    "footer": "Beautiful Katamari is a trademark of Bandai Namco Entertainment. Not affiliated with or endorsed by Bandai Namco, Microsoft or Nintendo.",
-    "movies": "Re-encode the 6 movies to H.265 (recommended: 302 MB become about 115 MB, and the Switch's video hardware plays them). Needs a browser with an H.265 encoder (Chrome or Edge on a recent graphics card); without one, or unticked, the original WMV movies are kept.",
-    "audio": "Re-encode the music and voices to Opus (recommended: music 128 kbit/s, voices 32 kbit/s). Needs a browser with an Opus encoder (Chrome, Edge or Firefox); without one, or unticked, the original XMA sounds are kept."
+    "game": "Your Xbox 360 disc of NieR (<code>Nier (USA, Europe) (En,Ja,Fr,De)</code>) as an <code>.iso</code>, or the folder it was extracted to (with <code>default.xex</code> and <code>media/</code>).",
+    "dlc": "Optional: the “15 Nightmares” DLC, as the Xbox 360 package you have (a <code>LIVE</code> file), or a folder with it. The game reads it in place from <code>dlc/</code>.",
+    "settings": "The game writes its settings file, <code>nier.toml</code>, at its first start. The same options are in the game's own Options menu.",
+    "footer": "NieR is a trademark of Square Enix. Not affiliated with or endorsed by Square Enix, Cavia, Microsoft or Nintendo."
   }
 }
