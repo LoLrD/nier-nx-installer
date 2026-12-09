@@ -1,11 +1,11 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "builds": [
     {
       "edition": "Xbox 360 disc",
       "xex_sha256": "f375d506413f52bd12fc9fd34df03250bbc4f3e7f98730332179f88777ea653b",
       "nro": "nier-nx.nro",
-      "nro_sha256": "41c54991328475d95bb1cee0f4bf3d7306a9cb9bc281e96501cf9e0da273652e",
+      "nro_sha256": "cba3b12bab225966e8861aaa8f3afb4af943eccf397d2bcc6e1d4e7dc87665b1",
       "game_files": {
         "default.xex": 8519680,
         "media/layer1.cpk": 3147997136,
@@ -91389,7 +91389,18 @@
           }
         ]
       },
-      "variants_sha256": "3a404cc4f1300d8b712b868f9a27e88d1ea8155d9660c72b436d7859049c2540",
+      "variants_sha256": "4bc2e803ae9097c30f81266b852626640228d962b7804ef456aa2c737ef1dbc8",
+      "coverage": [
+        {
+          "name": "90",
+          "file": "variants.txt",
+          "min_score": 0.0025,
+          "sha256": "4bc2e803ae9097c30f81266b852626640228d962b7804ef456aa2c737ef1dbc8",
+          "variants": 26836,
+          "total": 26836,
+          "card_bytes": 58770840
+        }
+      ],
       "files": [
         {
           "path": "pipeline_list.bin",
@@ -91398,6 +91409,8 @@
           "sha256": "2343fab04b71d7d8941fd3f6e29d7ca259f6b5ea56e4cfa04f4c1b50fcdd029c"
         }
       ],
+      "dksh_dict_sha256": "b67271e858c7bae71934673d02d73fcd53391476950491b04e130b1e7020c3f9",
+      "dksh_level": 19,
       "languages": [
         {
           "code": "ru",
@@ -91407,7 +91420,7 @@
         }
       ],
       "deko3d_glsl_sha256": "b9191d0b0390507ccacffd351f9fe73ed9fbee1552a1a8c00dd0b49a3b41ad66",
-      "deko3d_shaders_sha256": "4f7ac8895d13dd22a09d25b0bb9d81cde0765047c7c4be148395539511c2de48"
+      "deko3d_shaders_sha256": "203747e3ddd4fd8e1c8c24c78a76bb4f19e4a3e8e732d889311ba0927bb798cb"
     }
   ],
   "shader_common_sha256": "ad4e0e10ea1601c6a8000e1ba6ca0d21d91e3c01e00f0f71184630fe74c417ea"
