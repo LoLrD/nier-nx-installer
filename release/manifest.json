@@ -1,11 +1,11 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "builds": [
     {
       "edition": "Xbox 360 disc",
       "xex_sha256": "f375d506413f52bd12fc9fd34df03250bbc4f3e7f98730332179f88777ea653b",
       "nro": "nier-nx.nro",
-      "nro_sha256": "5742b02817c4f4549548d52b045a2751181aa8b4a3d3ba2c7e4605ba13ed082b",
+      "nro_sha256": "41c54991328475d95bb1cee0f4bf3d7306a9cb9bc281e96501cf9e0da273652e",
       "game_files": {
         "default.xex": 8519680,
         "media/layer1.cpk": 3147997136,
@@ -91406,7 +91406,7 @@
           "sha256": "19e82b54f155d98cfc16228c2157abda0c57d2bd2edea352fd066f8a3259dfb4"
         }
       ],
-      "deko3d_glsl_sha256": "d70e0089b5f950476ca236414cce556dc16288d90bcba05cd5b3763d26c92bb1",
+      "deko3d_glsl_sha256": "b9191d0b0390507ccacffd351f9fe73ed9fbee1552a1a8c00dd0b49a3b41ad66",
       "deko3d_shaders_sha256": "4f7ac8895d13dd22a09d25b0bb9d81cde0765047c7c4be148395539511c2de48"
     }
   ],
