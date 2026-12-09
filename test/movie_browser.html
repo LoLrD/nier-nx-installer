@@ -9,7 +9,9 @@
 <pre id="out"></pre>
 <script type="module">
 import createWmv3Module from '../wasm/wmv3.mjs';
+import createMpeg1Module from '../wasm/mpeg1.mjs';
 import { canEncodeHevc, reencodeMovie } from '../lib/movies.js';
+import { reencodeSfd } from '../lib/sfdh.js';
 
 const out = document.getElementById('out');
 const log = (t) => { out.textContent += t + '\n'; };
@@ -20,10 +22,13 @@ try {
   const r = await fetch(`/_test/${file}`);
   if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
   const bytes = new Uint8Array(await r.arrayBuffer());
-  const wmv3 = await createWmv3Module({ print: () => {}, printErr: () => {} });
+  const quiet = { print: () => {}, printErr: () => {} };
   const t0 = performance.now();
-  const res = await reencodeMovie(bytes, wmv3, { fraction, gop: 120 });
-  if (!res.bytes) throw new Error(`kept as WMV: ${res.why}`);
+  const res = /\.sfd$/i.test(file)
+    ? await reencodeSfd(bytes, await createMpeg1Module(quiet), { fraction, gop: 120 })
+    : await reencodeMovie(bytes, await createWmv3Module(quiet), { fraction, gop: 120 });
+  if (!res.bytes) throw new Error(`kept as it is: ${res.why}`);
+  if (res.bytes instanceof Blob) res.bytes = new Uint8Array(await res.bytes.arrayBuffer());
   for (let at = 0; at < res.bytes.length; at += 8 << 20) {
     const part = res.bytes.subarray(at, Math.min(res.bytes.length, at + (8 << 20)));
     const w = await fetch(`/_test_write?offset=${at}`, { method: 'POST', body: part });

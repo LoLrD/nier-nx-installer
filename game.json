@@ -19,7 +19,15 @@
     "media/layer2\\.cpk"
   ],
   "dlc": true,
+  "movies": {
+    "match": "media/movie/.*\\.sfd",
+    "container": "sfd",
+    "fraction": 0.21,
+    "gop": 120,
+    "zxc": true
+  },
   "texts": {
+    "movies": "Re-encode the four movies to H.265 (1.7 GB to about 0.3 GB; recommended: the Switch's video hardware plays them). Needs Chrome or Edge with an H.265 encoder; without one, or unticked, the original movies are kept.",
     "game": "Your Xbox 360 disc of NieR (<code>Nier (USA, Europe) (En,Ja,Fr,De)</code>) as an <code>.iso</code>, or the folder it was extracted to (with <code>default.xex</code> and <code>media/</code>).",
     "dlc": "Optional: the “15 Nightmares” DLC, as the Xbox 360 package you have (a <code>LIVE</code> file), or a folder with it. The game reads it in place from <code>dlc/</code>.",
     "settings": "The game writes its settings file, <code>nier.toml</code>, at its first start. The same options are in the game's own Options menu.",

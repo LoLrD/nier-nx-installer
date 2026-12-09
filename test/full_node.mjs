@@ -87,6 +87,7 @@ const tools = {
   startPack: (n) => tool('pack_worker_node.mjs', n, (pool) => (bytes, codec) =>
     pool.run({ bytes, codec, level: CODECS[codec].level, block: CODECS[codec].block }, [bytes.buffer]).then((r) => r.bytes)),
   loadWmv3: async () => (await imp('wmv3.mjs'))(quiet()),
+  loadMpeg1: async () => (await imp('mpeg1.mjs'))(quiet()),
   loadXma: async () => (await imp('xma.mjs'))(quiet()),
   loadZstd: async () => (await imp('zstd.mjs'))(quiet()),  // ssasr-nx-installer: the shaders' package (lib/zstd.js)
   loadPyodide: async (o) => (await import(pathToFileURL(path.join(root, 'vendor', 'pyodide', 'pyodide.mjs')).href)).loadPyodide(o),
